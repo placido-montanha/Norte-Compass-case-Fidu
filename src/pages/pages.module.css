@@ -60,3 +60,26 @@
 }
 
 .calc output small { display: block; margin-top: 4px; font: 400 var(--fs-sm) var(--mono); }
+
+/* demo do /produto: anúncio, alerta por cima, escolha e passo ativo */
+.steps button[aria-current='step'] { color: var(--amber); padding-left: 14px; background: rgba(224, 161, 0, 0.1); box-shadow: inset 3px 0 0 var(--amber); }
+.stack { display: grid; gap: 10px; }
+.clockSmall { font-size: 2.6rem; }
+.ad { padding: 14px 16px; border-radius: 22px; background: linear-gradient(160deg, #a83a60, #3d1d5c); color: #fff; animation: adIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ad p { margin: 0; }
+.adTitle { margin: 2px 0 8px; font: 700 1.25rem/1.1 var(--display); }
+.urgency { display: inline-block; padding: 3px 12px; border-radius: 999px; background: var(--amber); color: var(--ink); font: 700 0.85rem var(--display); }
+@keyframes adIn { from { opacity: 0; transform: translateY(12px); } }
+.alertIn { animation: alertDown 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes alertDown { from { opacity: 0; transform: translateY(-22px); } }
+.alertTitle:focus { outline: none; }
+.alertTitle:focus-visible { outline: 3px solid var(--night-deep); outline-offset: 3px; border-radius: 4px; }
+.alert { padding: 16px 18px; }
+.actions { gap: 8px; }
+.actions button:not(.primary) { background: transparent; color: var(--ink); }
+.hiddenText { margin: 10px 0 4px; padding: 8px 10px; border-radius: 12px; background: rgba(18, 18, 18, 0.06); color: rgba(18, 18, 18, 0.45); font: 400 var(--fs-xs)/1.4 var(--mono); animation: detect 0.7s 0.9s ease forwards; }
+.hiddenText span { display: block; opacity: 0.8; }
+.hiddenText b { font-weight: 400; }
+@keyframes detect { to { background: var(--amber); color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .hiddenText { background: var(--amber); color: var(--ink); } }
+@media (max-width: 800px) { .product .phone { height: 664px; } }
