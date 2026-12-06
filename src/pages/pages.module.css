@@ -1,0 +1,62 @@
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.quote { margin: 0; }
+.quote blockquote { margin: 0 0 12px; font: italic 400 clamp(2rem, 3.6vw, 3.2rem)/1.12 var(--serif); }
+.cta { display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center; }
+
+.steps { list-style: none; padding: 0; margin: 36px 0; }
+.steps li { border-top: 1px solid rgba(244, 241, 234, 0.25); }
+.steps button { display: flex; gap: 14px; align-items: center; width: 100%; min-height: 52px; background: none; border: 0; padding: 0; text-align: left; font: 700 1.4rem var(--display); cursor: pointer; }
+.steps button[aria-current] { color: var(--amber); }
+.steps p { display: none; font-size: 1rem; }
+.steps li:has([aria-current]) p { display: block; }
+.phone { justify-self: center; width: min(340px, 100%); height: min(660px, calc(100svh - 160px)); min-height: 520px; padding: 10px; border-radius: 52px; background: #08080a; box-shadow: 0 0 120px rgba(224, 161, 0, 0.25); }
+.screen { height: 100%; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 14px 14px; border-radius: 42px; background: radial-gradient(circle at 50% 20%, #2b3390, #0e0e10 75%); animation: in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes in { from { opacity: 0.2; transform: translateY(10px); } }
+.clock { margin: 0; text-align: center; font: 400 3.6rem var(--mono); }
+.alert { padding: 20px; border-radius: 28px; background: var(--paper); color: var(--ink); }
+.amber { background: var(--amber); }
+.alertTitle { font: italic 400 1.6rem/1.15 var(--serif); }
+.row { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 7px 0; border-top: 1px solid rgba(18, 18, 18, 0.2); font: 400 var(--fs-xs) var(--mono); }
+.row b { text-align: right; font-weight: 400; }
+.actions { display: grid; margin-top: 14px; }
+.actions button { min-height: 46px; border-radius: 999px; border: 1.5px solid var(--ink); font: 700 0.95rem var(--display); cursor: pointer; }
+.actions .primary { background: var(--ink); color: var(--paper); }
+
+.block { margin-top: 80px; }
+.block h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 24px; }
+.block h3 { margin: 32px 0 10px; font-size: 1.2rem; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 14px 0; border-top: 1px solid rgba(18, 18, 18, 0.2); text-align: left; vertical-align: top; }
+.table th { width: 36%; padding-right: 16px; font-family: var(--display); }
+.table td b { font-family: var(--mono); font-weight: 400; font-size: 0.9rem; }
+.bars { list-style: none; padding: 0; }
+.bars li { display: grid; grid-template-columns: 110px 1fr 48px; gap: 12px; align-items: center; margin-bottom: 8px; font: 400 0.85rem var(--mono); }
+.bars i { display: block; height: 18px; background: var(--night); border-radius: 4px; }
+.calc { padding: clamp(20px, 4vw, 36px); background: #fff; border-radius: 22px; }
+.badge { display: inline-block; padding: 2px 10px; background: var(--amber); border-radius: 4px; font: 400 var(--fs-xs) var(--mono); }
+.calc label { display: block; margin-top: 12px; }
+.calc input { width: 100%; height: 44px; accent-color: var(--night); }
+.calc output { display: block; margin: 20px 0; padding-top: 20px; border-top: 1px solid rgba(18, 18, 18, 0.2); }
+.calc output span { display: block; font: 700 clamp(2.6rem, 7vw, 4.5rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.timeline { margin-top: 56px; padding-left: 28px; }
+.timeline li { padding: 0 0 28px 12px; }
+.timeline li::marker { font-family: var(--mono); color: var(--amber-ink); }
+
+@media (max-width: 800px) {
+  .split { grid-template-columns: 1fr; gap: 40px; }
+  .product .phone { height: 600px; }
+}
+
+.product .split { align-items: start; }
+@media (max-width: 800px) {
+  /* título, depois o celular, depois os passos */
+  .product .split { display: flex; flex-direction: column; gap: 0; }
+  .product .split > div:first-child { display: contents; }
+  .product .split > div:first-child > :nth-child(1) { order: 1; }
+  .product .split > div:first-child > h1 { order: 2; margin-bottom: 28px; }
+  .product .split > .phone { order: 3; align-self: center; flex: none; }
+  .product .split > div:first-child > ol { order: 4; }
+  .product .split > div:first-child > button { order: 5; align-self: flex-start; }
+}
+
+.calc output small { display: block; margin-top: 4px; font: 400 var(--fs-sm) var(--mono); }

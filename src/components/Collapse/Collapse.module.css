@@ -1,0 +1,7 @@
+.collapse { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease; }
+.collapse[hidden] { display: none; }
+.expanded { grid-template-rows: 1fr; opacity: 1; }
+.inner { min-height: 0; overflow: hidden; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 18px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 400 0.85rem var(--mono); cursor: pointer; }
+.toggle svg { transition: transform 0.45s ease; }
+.toggle[aria-expanded='true'] svg { transform: rotate(180deg); }

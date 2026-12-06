@@ -1,0 +1,27 @@
+.intro { background: linear-gradient(var(--night) 0, var(--night) 66%, var(--night-deep) 100%); color: var(--paper); padding: clamp(64px, 9vw, 120px) var(--gutter) clamp(56px, 7vw, 100px); }
+/* na /historia o vídeo é o começo da página: sai de baixo do cabeçalho */
+.first { padding-top: calc(var(--top) + clamp(40px, 6vw, 80px)); }
+/* na home sobe sobre o papel da tese, como uma folha */
+.sheet { position: relative; z-index: 1; margin-top: calc(-1 * clamp(28px, 4vw, 56px)); padding-top: clamp(56px, 8vw, 110px); border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; box-shadow: 0 -24px 60px -24px rgba(18, 23, 72, 0.45); }
+.inner { max-width: 1160px; margin: 0 auto; }
+.title { max-width: 18ch; margin-bottom: clamp(24px, 4vw, 44px); font-size: var(--fs-h2); line-height: 1.04; }
+
+.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: clamp(16px, 2.4vw, 28px); background: #000; box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(244, 241, 234, 0.12); }
+.video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+/* o quadro inteiro é o botão de play: alvo grande no toque */
+.play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 0; padding: 0; background: linear-gradient(transparent 45%, rgba(10, 12, 40, 0.55)); color: var(--ink); cursor: pointer; }
+.disc { display: grid; place-items: center; width: clamp(72px, 9vw, 104px); height: clamp(72px, 9vw, 104px); padding-left: 0.4em; border-radius: 50%; background: var(--amber); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 10px rgba(224, 161, 0, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.play:hover .disc { transform: scale(1.06); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 14px rgba(224, 161, 0, 0.3); }
+.duration { padding: 4px 12px; border-radius: 999px; background: rgba(18, 23, 72, 0.88); color: var(--paper); font: 400 var(--fs-xs) var(--mono); letter-spacing: 0.04em; }
+/* o anel de foco vai por dentro: o quadro corta o que passa da borda */
+.play:focus-visible { outline: 4px solid var(--amber); outline-offset: -8px; box-shadow: none; }
+.play:focus-visible .disc { box-shadow: 0 0 0 4px var(--night-deep), 0 0 0 8px var(--paper); }
+
+.end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; background: rgba(18, 23, 72, 0.82); text-align: center; animation: in 0.3s ease both; }
+.again { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--paper); font: 400 var(--fs-xs) var(--mono); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; opacity: 0.8; }
+.again:hover { opacity: 1; }
+@keyframes in { from { opacity: 0; } }
+
+.skip { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: var(--paper); font: 400 var(--fs-xs) var(--mono); letter-spacing: 0.02em; opacity: 0.85; }
+.skip:hover { opacity: 1; }

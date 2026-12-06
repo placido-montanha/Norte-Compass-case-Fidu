@@ -1,0 +1,10 @@
+[
+  { "product": "Shield", "time": "02:07", "title": "This ad says “Only 2 left.” There are 312 in stock. Decide tomorrow?",
+    "rows": [["ad", "jacket"], ["ad says", "“Only 2 left”"], ["in stock", "312"]], "action": "Decide tomorrow" },
+  { "product": "Guard", "time": "02:07", "title": "Your agent tried to buy 3 jackets from a fake offer. Blocked.",
+    "rows": [["reason", "hidden offer built to fool AI"], ["order", "not sent"]], "action": "Got it" },
+  { "product": "Claim", "time": "07:30", "title": "We recovered R$ 189 on an earlier purchase. The jacket sold as waterproof leaked.",
+    "rows": [["recovered", "R$ 189.00"], ["fee", "included in your Fidu+"], ["in your account", "R$ 189.00"]], "action": "See my Pocket" },
+  { "product": "Pocket", "time": "07:31", "title": "In the last 12 months, Shield paused R$ 1,240 in purchases. You didn’t go back for any of them within 30 days.",
+    "rows": [["in your account today", "R$ 189.00"], ["limits", "by category"]], "action": "Back to start" }
+]

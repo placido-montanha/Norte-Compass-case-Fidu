@@ -1,0 +1,42 @@
+.phone { height: min(540px, calc(100svh - var(--top) - 80px)); min-height: 420px; aspect-ratio: 1 / 2; padding: 9px; border-radius: 42px; background: #0b0b0d; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.55); }
+.screen { position: relative; height: 100%; box-sizing: border-box; overflow: hidden; border-radius: 34px; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; animation: in 0.5s ease both; }
+@keyframes in { from { opacity: 0; transform: scale(0.97); } }
+.video { position: absolute; inset: 0; background: linear-gradient(160deg, #a83a60, #3d1d5c); }
+.person { position: absolute; left: 50%; top: 26%; width: 34%; aspect-ratio: 1; margin-left: -17%; border-radius: 50%; background: #f3c9b0; box-shadow: 0 150px 0 42px #f3c9b0; }
+.tag, .line { position: relative; margin: 0; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+.tag { font: 400 0.75rem var(--mono); }
+.line { font: 700 1.15rem/1.2 var(--display); margin-top: 4px; }
+.influencer .video { background: linear-gradient(160deg, #a83a60, #3d1d5c); }
+.extension .video { background: linear-gradient(160deg, #3a6ea5, #16324f); }
+.refund .video { background: linear-gradient(160deg, #2f8f6b, #123c2e); }
+.cold .video { background: linear-gradient(160deg, #6b7b8c, #1f2730); }
+.endless .video { inset: -360px 0 0; background: repeating-linear-gradient(180deg, #7a3fa0 0, #a04f22 90px, #2b6f8f 180px, #8f2b52 270px, #7a3fa0 360px); animation: roll 9s linear infinite; }
+@keyframes roll { to { transform: translateY(360px); } }
+.bank .video { background: linear-gradient(160deg, #b8622c, #3f1d3a); }
+.agents .video { background: #1b1b20; }
+.rule .video { background: linear-gradient(160deg, #34507a, #101a30); }
+.abroad .video { background: linear-gradient(160deg, #96392e, #1e2470); }
+.pause .video { background: radial-gradient(circle at 50% 45%, #e0a100, #4a3500 55%, #121212); }
+.notes { position: absolute; inset: 22px 12px auto; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.notes li { padding: 10px 12px; border-radius: 12px; background: #fff; color: var(--ink); font: 400 0.72rem var(--mono); animation: drop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.notes li:last-child { background: var(--amber); }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px); } }
+
+/* versão compacta: usada dentro do texto no celular, onde o aparelho grande não cabe */
+.compact { width: min(100%, 360px); height: auto; min-height: 0; aspect-ratio: auto; padding: 6px; border-radius: 24px; }
+.compact .screen { height: auto; min-height: 112px; padding: 16px 18px; border-radius: 19px; }
+.compact .person { display: none; }
+.compact .notes { position: relative; inset: auto; margin-bottom: 14px; }
+.compact .line { font-size: 1.05rem; }
+
+/* card central: dá conteúdo à tela de cada ano */
+.card { position: relative; margin: auto 0 18px; padding: 16px; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); animation: drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.kicker { margin: 0; font: 400 0.68rem var(--mono); opacity: 0.7; }
+.big { margin: 6px 0 8px; font: 700 1.35rem/1.1 var(--display); }
+.row { margin: 0; padding: 6px 0; border-top: 1px solid rgba(18, 18, 18, 0.15); font: 400 0.7rem var(--mono); }
+.stamp { display: inline-block; margin: 6px 0 0; padding: 4px 8px; border: 2px solid #b3261e; border-radius: 6px; color: #b3261e; font: 700 0.7rem var(--mono); text-transform: uppercase; transform: rotate(-4deg); }
+.buttons { display: grid; gap: 6px; margin-top: 10px; }
+.buttons span { display: block; padding: 8px; border-radius: 999px; text-align: center; font: 700 0.78rem var(--display); border: 1.5px solid var(--ink); }
+.buttons span:first-child { background: var(--ink); color: var(--paper); }
+.pause .card, .abroad .card { background: var(--amber); }
+.compact .card { margin: 0 0 14px; box-shadow: none; }

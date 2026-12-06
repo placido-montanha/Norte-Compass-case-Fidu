@@ -1,0 +1,6 @@
+.card { display: flex; flex-direction: column; align-items: flex-start; padding: 20px; background: #fff; color: var(--ink); border: 1px solid rgba(18, 18, 18, 0.14); border-radius: 14px; }
+.badge { margin: 0 0 12px; padding: 2px 8px; background: var(--ink); color: #fff; border-radius: 4px; font: 400 var(--fs-xs) var(--mono); }
+.text { flex: 1; font-size: 1.1rem; line-height: 1.4; }
+.card a { font: 400 var(--fs-xs) var(--mono); min-height: 32px; display: inline-flex; align-items: center; }
+
+@media (max-width: 700px), (pointer: coarse) { .card a { min-height: 44px; } }
