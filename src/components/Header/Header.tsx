@@ -80,7 +80,7 @@ export default function Header() {
         <ol className={s.list}>
           {menuText.items.map(([to, label], i) => (
             <li key={to} style={{ '--i': i } as React.CSSProperties}>
-              <NavLink to={to} end>
+              <NavLink to={to} end onClick={() => setOpen(false)}>
                 <span className={s.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 {label}
               </NavLink>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { products, site } from '../content/numbers'
 import demoData from '../content/demo.json'
-import { reducedMotion } from '../lib/lenis'
+import { reducedMotion, scrollToTarget } from '../lib/lenis'
 import s from './pages.module.css'
 
 type Step = {
@@ -26,6 +26,7 @@ export default function Produto() {
   const title = useRef<HTMLParagraphElement>(null)
   const ran = useRef(reducedMotion())
   const touched = useRef(false)
+  const fromList = useRef(false)
 
   // única animação automática: roda uma vez quando o celular entra na tela e para na escolha
   useEffect(() => {
@@ -42,8 +43,17 @@ export default function Produto() {
   }, [])
 
   // o foco vai para o título do card a cada troca de passo (não na carga da página)
+  // vindo da lista, o card também precisa ficar visível abaixo do cabeçalho (no celular ele fica abaixo da lista)
   useEffect(() => {
-    if (touched.current) title.current?.focus({ preventScroll: true })
+    if (!touched.current) return
+    const el = title.current
+    el?.focus({ preventScroll: true })
+    if (el && fromList.current) {
+      const top = (document.querySelector('header')?.getBoundingClientRect().bottom ?? 0) + 16
+      const r = el.getBoundingClientRect()
+      if (r.top < top || r.bottom > window.innerHeight - 16) scrollToTarget(el, top)
+    }
+    fromList.current = false
   }, [step, phase])
 
   const go = (i: number) => {
@@ -75,7 +85,7 @@ export default function Produto() {
           <ol className={s.steps}>
             {steps.map((d, i) => (
               <li key={d.product}>
-                <button type="button" aria-current={i === step ? 'step' : undefined} onClick={() => go(i)}>
+                <button type="button" aria-current={i === step ? 'step' : undefined} onClick={() => { fromList.current = true; go(i) }}>
                   <span className="mono">{d.time}</span> {d.product}
                 </button>
                 <p>{products.find((p) => p.name === d.product)!.what}</p>
